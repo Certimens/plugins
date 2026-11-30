@@ -22,7 +22,7 @@
     "@types/office-js": "1.0.618",
     "eslint": "10.15.0",
     "globals": "17.14.0",
-    "html-validate": "11.22.1",
+    "html-validate": "11.23.0",
     "office-addin-dev-certs": "3.0.1",
     "office-addin-manifest": "3.0.1",
     "typescript": "7.0.2"
