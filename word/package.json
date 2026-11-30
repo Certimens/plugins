@@ -20,7 +20,7 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@types/office-js": "1.0.618",
-    "eslint": "10.15.0",
+    "eslint": "10.16.0",
     "globals": "17.14.0",
     "html-validate": "11.23.0",
     "office-addin-dev-certs": "3.0.1",
