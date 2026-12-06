@@ -1,0 +1,295 @@
+name: Site (GitHub Pages)
+
+# The one site this repository publishes, and everything it holds:
+#
+#   /                      the installation documentation, in French and in English — how a
+#                            student installs each agent, through a store or by hand
+#   /word/                 the Word add-in — the code Word loads at every opening
+#   /libreoffice/update.xml  the update feed every installed .oxt asks, and the only way a
+#                            LibreOffice extension learns that a newer one exists
+#
+# **A deployment replaces the whole site.** `actions/deploy-pages` knows no partial update:
+# whatever is not in the artifact is gone. The two parts above belong to two agents with two
+# version lines, so every deployment — whichever agent caused it — has to carry both. That is
+# what this workflow is for, and why nothing else in the repository calls `deploy-pages`.
+#
+# Where each part comes from depends on who is deploying:
+#
+# | Caller | `/` | /word/ | /libreoffice/update.xml |
+# | --- | --- | --- | --- |
+# | `workflow_dispatch` | this branch | **rebuilt at the last `word-v*` tag**, unless `word: branch` | the last `libreoffice-v*` tag |
+# | release of `word` | the tag's commit | the run's package, at the tag | the last `libreoffice-v*` tag |
+# | release of `libreoffice` | the tag's commit | **rebuilt at the last `word-v*` tag** | the tag being released |
+#
+# The rebuild is the thing to understand. The add-in is not a package, it is **served**: what is
+# on the site is what runs, in front of every student, the moment it is deployed. Publishing the
+# documentation — or a LibreOffice feed — must therefore not carry the branch's Word code along
+# with it. So the add-in is rebuilt from a worktree at its own last tag: same source, same
+# version, same files as the deployment that published it.
+#
+# On demand, with no release and no tag:
+#
+#   gh workflow run pages.yml --ref my-branch                  # docs and feed; add-in untouched
+#   gh workflow run pages.yml --ref my-branch -f word=branch   # …and the branch's add-in too
+#
+# The second form *does* replace production with the branch's add-in, deliberately — it is how a
+# Word fix ships without a release. The manifest installed in Word does not change (same
+# addresses): nothing to reload on the Word side, only the task pane to reopen.
+on:
+  workflow_dispatch:
+    inputs:
+      word:
+        description: "Word add-in: `tag` keeps the published version, `branch` ships this branch's"
+        type: choice
+        default: tag
+        options:
+          - tag
+          - branch
+  workflow_call:
+    inputs:
+      agent:
+        description: The agent being released — word or libreoffice
+        type: string
+        default: ''
+      tag:
+        description: Its tag, which gives the version being published
+        type: string
+        default: ''
+      word:
+        description: Where the add-in comes from when it is not this release's — tag or branch
+        type: string
+        default: tag
+
+permissions:
+  contents: read
+
+# One Pages deployment at a time: a run started by hand and a release do not step on each other.
+concurrency:
+  group: github-pages
+
+jobs:
+  pages:
+    name: Deploy
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    env:
+      AGENT: ${{ inputs.agent }}
+      TAG: ${{ inputs.tag }}
+    environment:
+      name: github-pages
+      # The root of the site, which is the documentation's home page. It used to point at
+      # `word/` because the add-in was all this site carried; it carries three things now.
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      # fetch-depth 0 and the tags: the builds read them (git describe) to version what they
+      # produce, the feed reads the last libreoffice tag, and the worktree below needs the last
+      # word tag to exist locally.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: word/package-lock.json
+
+      # The Word add-in, built here unless this very run already built it.
+      - name: Word add-in (from this release)
+        if: inputs.agent == 'word'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: certimens-word
+          path: word/dist
+      - name: Word add-in (rebuilt at its own last tag)
+        if: inputs.agent != 'word' && inputs.word != 'branch'
+        run: |
+          set -eu
+          # The highest tag, not the nearest one behind HEAD: run from a branch cut before the
+          # last release, `git describe` would put the previous add-in back in front of everyone.
+          tag="$(git tag --list 'word-v[0-9]*' --sort=-v:refname | head -n 1)"
+          if [ -z "$tag" ]; then
+            echo "::warning::No word-v* tag yet, so there is no published add-in to put back: \
+          /word/ will be missing from the site, and taskpane.html will answer 404. Run this \
+          workflow again with word=branch to publish this branch's add-in, or make a word release."
+            exit 0
+          fi
+          # A worktree, not `git checkout -- word`: ui.css, ui.js, i18n.js, the fonts and the
+          # icons are symbolic links into browser/, so restoring word/ alone would build the
+          # tag's add-in around today's shared files. The whole tree, or nothing.
+          git worktree add ../word-release "$tag"
+          # install-publish, not install: this job carries `pages: write` and `id-token:
+          # write`, and what it deploys is the code every student's Word loads. Nothing of the
+          # tooling tree gets to run at install time here (see word/Makefile).
+          make -C ../word-release/word install-publish
+          make -C ../word-release/word build RELEASE="$tag"
+          mkdir -p word/dist && cp -r ../word-release/word/dist/word word/dist/word
+          echo "::notice::Add-in rebuilt at $tag, the version already published."
+      # Only when asked for: this puts a build nobody has released in front of every student.
+      # It stays reachable, because it is how a Word fix ships without a release.
+      - name: Word add-in (from this branch)
+        if: inputs.agent != 'word' && inputs.word == 'branch'
+        run: |
+          make -C word install-publish
+          make -C word build
+          make -C word lint-manifest
+
+      # The LibreOffice feed. Standard library and git tags: no venv, nothing to install. It is
+      # written on **every** deployment, because the site it lives on is replaced whole.
+      - name: LibreOffice update feed
+        run: |
+          set -eu
+          if [ "$AGENT" = libreoffice ]; then
+            make -C libreoffice feed RELEASE="$TAG"
+          else
+            make -C libreoffice feed
+          fi
+
+      # The documentation: standard-library Python, nothing to install. It is built aside and
+      # laid over the agents' files below, because it has the last word on one name.
+      - name: Documentation
+        run: make site SITE_OUT=documentation
+
+      # **The order is the rule here.** The three parts share one site and two of them share a
+      # directory: the add-in is served from `/word/`, the feed is `/libreoffice/update.xml`,
+      # and the documentation has a page at each of those addresses. Only `index.html` is
+      # disputed, and the documentation wins it — hence agents first, documentation over them.
+      #
+      # The add-in's five frozen URLs (taskpane.html and four icons) are not index.html, so
+      # nothing an installed manifest points at is ever touched by this overlay.
+      - name: Site layout
+        run: |
+          set -eu
+          mkdir site
+          if [ -d word/dist/word ]; then cp -r word/dist/word/. site/word/; fi
+          if [ -f libreoffice/dist/update.xml ]; then
+            mkdir -p site/libreoffice && cp libreoffice/dist/update.xml site/libreoffice/
+          fi
+          cp -r documentation/. site/
+
+          # What an installed manifest asks for, checked before it is served rather than after:
+          # a run that deployed the documentation and silently dropped the add-in is exactly
+          # what happened once, and only a 404 on a student's Word said so.
+          if [ -d word/dist/word ]; then
+            for file in taskpane.html manifest.xml version.txt icons/icon32.png; do
+              if [ ! -f "site/word/$file" ]; then
+                echo "::error::site/word/$file is missing: the documentation overlay has covered the add-in."
+                exit 1
+              fi
+            done
+          else
+            echo "::warning::No add-in on this site: /word/taskpane.html will answer 404."
+          fi
+          find site -type f | sort
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Summary
+        env:
+          SITE: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          {
+            echo "### Site published"
+            echo
+            echo "- Documentation: $SITE"
+            if [ -f site/word/version.txt ]; then
+              echo "- Word add-in \`$(cat site/word/version.txt)\`: ${SITE}word/manifest.xml — reopen the task pane in Word to load it."
+            else
+              echo "- Word add-in: **not on this site** — \`${SITE}word/taskpane.html\` answers 404."
+            fi
+            if [ -f libreoffice/dist/update.xml ]; then
+              echo "- LibreOffice update feed \`$(sed -n 's/.*<version value="\([^"]*\)".*/\1/p' libreoffice/dist/update.xml)\`: ${SITE}libreoffice/update.xml"
+            else
+              echo "- LibreOffice update feed: **not written** — no \`libreoffice-v*\` tag yet."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # What was just deployed, asked for the way a student's Word and LibreOffice ask for it.
+      # The layout step above checks the files before they leave; this checks that they arrived
+      # — a deployment GitHub reports green and that serves the previous site, or a feed whose
+      # .oxt is not on the release page, is otherwise found by the first student it reaches.
+      #
+      # The address goes through `env:` and is never interpolated into the script: it is an
+      # action's output, and `${{ }}` inside a `run:` is text pasted into a shell.
+      #
+      # `page_url` is used as given. It may answer with a redirect — the site is served under a
+      # custom domain — and curl follows it (`--location`), over https only.
+      #
+      # Pages takes a moment to serve a new deployment, and for a while the old site still
+      # answers: every request is retried, and the version is compared inside the same wait
+      # rather than after it — a 200 carrying the previous version.txt is the expected first
+      # answer, not a failure.
+      - name: Smoke test
+        env:
+          SITE: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          set -eu
+          base="${SITE%/}/"
+          tries=12
+          pause=10
+
+          # ask <url> <file> [curl options]: one request, redirects followed, body into <file>.
+          ask() {
+            url="$1"; out="$2"; shift 2
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+              --max-time 30 --output "$out" "$@" "$url"
+          }
+          # get <url> <file> [curl options]: the same, until it answers; fails naming the URL.
+          get() {
+            attempt=1
+            until ask "$@"; do
+              if [ "$attempt" -ge "$tries" ]; then
+                echo "::error::Smoke test: $1 does not answer after $tries tries."
+                exit 1
+              fi
+              attempt=$((attempt + 1))
+              sleep "$pause"
+            done
+            echo "ok  $1"
+          }
+
+          mkdir -p "$RUNNER_TEMP/smoke"
+          cd "$RUNNER_TEMP/smoke"
+
+          # The documentation's home page: every deployment carries it.
+          get "$base" home.html
+
+          if [ -f "$GITHUB_WORKSPACE/site/word/version.txt" ]; then
+            # The version first: it is what says the *new* site is the one answering, and the
+            # two files asked for after it are then this deployment's.
+            expected="$(cat "$GITHUB_WORKSPACE/site/word/version.txt")"
+            attempt=1
+            until ask "${base}word/version.txt" version.txt && [ "$(cat version.txt)" = "$expected" ]; do
+              if [ "$attempt" -ge "$tries" ]; then
+                served="$(cat version.txt 2>/dev/null || echo nothing)"
+                echo "::error::Smoke test: ${base}word/version.txt serves '$served' after $tries tries, and this run deployed '$expected'."
+                exit 1
+              fi
+              attempt=$((attempt + 1))
+              sleep "$pause"
+            done
+            echo "ok  ${base}word/version.txt ($expected)"
+            get "${base}word/taskpane.html" taskpane.html
+            get "${base}word/manifest.xml" manifest.xml
+          else
+            echo "No add-in on this site: /word/ is not asked for."
+          fi
+
+          if [ -f "$GITHUB_WORKSPACE/site/libreoffice/update.xml" ]; then
+            get "${base}libreoffice/update.xml" update.xml
+            # What the feed sends every installed extension to. It is a GitHub release asset,
+            # which answers with a redirect to a signed address: one byte is asked for (a ranged
+            # GET — the signed address does not promise to answer HEAD), redirects followed.
+            oxt="$(sed -n 's/.*xlink:href="\(https:[^"]*\.oxt\)".*/\1/p' update.xml | head -n 1)"
+            if [ -z "$oxt" ]; then
+              echo "::error::Smoke test: ${base}libreoffice/update.xml names no .oxt."
+              exit 1
+            fi
+            get "$oxt" /dev/null --range 0-0
+          else
+            echo "No update feed on this site: /libreoffice/update.xml is not asked for."
+          fi
