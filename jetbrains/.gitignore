@@ -1,0 +1,8 @@
+# What this project produces or downloads.
+build/
+core/build/
+dist/
+.gradle/
+.kotlin/
+# The IDE `make dev` and `make verify` download, and its throwaway profile.
+.intellijPlatform/

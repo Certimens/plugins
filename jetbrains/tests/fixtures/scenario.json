@@ -1,0 +1,840 @@
+{
+ "document": "def area(width, height):\n    return 0\n\n",
+ "wall": 1765000000000,
+ "mono": 5000000,
+ "session": "Zx3kQ9vT1mB7cR2dYw8LhA",
+ "sent": 1765000300000,
+ "documentId": "jetbrains:3f9a1c0e:src/geometry.py",
+ "documentName": "tp-python/src/geometry.py",
+ "steps": [
+  {
+   "op": "change",
+   "after": 0.14,
+   "changes": [
+    {
+     "at": 39,
+     "del": 0,
+     "text": "d"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.11,
+   "changes": [
+    {
+     "at": 40,
+     "del": 0,
+     "text": "e"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.19,
+   "changes": [
+    {
+     "at": 41,
+     "del": 0,
+     "text": "f"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.09,
+   "changes": [
+    {
+     "at": 42,
+     "del": 0,
+     "text": " "
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.23,
+   "changes": [
+    {
+     "at": 43,
+     "del": 0,
+     "text": "p"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.16,
+   "changes": [
+    {
+     "at": 44,
+     "del": 0,
+     "text": "e"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.07,
+   "changes": [
+    {
+     "at": 45,
+     "del": 0,
+     "text": "r"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.31,
+   "changes": [
+    {
+     "at": 46,
+     "del": 0,
+     "text": "i"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.12,
+   "changes": [
+    {
+     "at": 47,
+     "del": 0,
+     "text": "m"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.14,
+   "changes": [
+    {
+     "at": 48,
+     "del": 0,
+     "text": "e"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.11,
+   "changes": [
+    {
+     "at": 49,
+     "del": 0,
+     "text": "t"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.19,
+   "changes": [
+    {
+     "at": 50,
+     "del": 0,
+     "text": "e"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.09,
+   "changes": [
+    {
+     "at": 51,
+     "del": 0,
+     "text": "r"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.23,
+   "changes": [
+    {
+     "at": 52,
+     "del": 0,
+     "text": "("
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.16,
+   "changes": [
+    {
+     "at": 53,
+     "del": 0,
+     "text": "w"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.07,
+   "changes": [
+    {
+     "at": 54,
+     "del": 0,
+     "text": "i"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.31,
+   "changes": [
+    {
+     "at": 55,
+     "del": 0,
+     "text": "d"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.12,
+   "changes": [
+    {
+     "at": 56,
+     "del": 0,
+     "text": "t"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.14,
+   "changes": [
+    {
+     "at": 57,
+     "del": 0,
+     "text": "h"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.11,
+   "changes": [
+    {
+     "at": 58,
+     "del": 0,
+     "text": ","
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.19,
+   "changes": [
+    {
+     "at": 59,
+     "del": 0,
+     "text": " "
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.09,
+   "changes": [
+    {
+     "at": 60,
+     "del": 0,
+     "text": "h"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.23,
+   "changes": [
+    {
+     "at": 61,
+     "del": 0,
+     "text": "e"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.16,
+   "changes": [
+    {
+     "at": 62,
+     "del": 0,
+     "text": "i"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.07,
+   "changes": [
+    {
+     "at": 63,
+     "del": 0,
+     "text": "g"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.31,
+   "changes": [
+    {
+     "at": 64,
+     "del": 0,
+     "text": "h"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.12,
+   "changes": [
+    {
+     "at": 65,
+     "del": 0,
+     "text": "t"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.14,
+   "changes": [
+    {
+     "at": 66,
+     "del": 0,
+     "text": ")"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.11,
+   "changes": [
+    {
+     "at": 67,
+     "del": 0,
+     "text": ":"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 3.4,
+   "changes": [
+    {
+     "at": 68,
+     "del": 0,
+     "text": "\n    "
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.18,
+   "changes": [
+    {
+     "at": 73,
+     "del": 0,
+     "text": "r"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.13,
+   "changes": [
+    {
+     "at": 74,
+     "del": 0,
+     "text": "e"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.21,
+   "changes": [
+    {
+     "at": 75,
+     "del": 0,
+     "text": "t"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.1,
+   "changes": [
+    {
+     "at": 76,
+     "del": 0,
+     "text": "r"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.18,
+   "changes": [
+    {
+     "at": 77,
+     "del": 0,
+     "text": "u"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.13,
+   "changes": [
+    {
+     "at": 78,
+     "del": 0,
+     "text": "n"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.2,
+   "changes": [
+    {
+     "at": 78,
+     "del": 1,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.2,
+   "changes": [
+    {
+     "at": 77,
+     "del": 1,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.2,
+   "changes": [
+    {
+     "at": 76,
+     "del": 1,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.15,
+   "changes": [
+    {
+     "at": 76,
+     "del": 0,
+     "text": "u"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.12,
+   "changes": [
+    {
+     "at": 77,
+     "del": 0,
+     "text": "r"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.2,
+   "changes": [
+    {
+     "at": 78,
+     "del": 0,
+     "text": "n"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.15,
+   "changes": [
+    {
+     "at": 79,
+     "del": 0,
+     "text": " "
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.12,
+   "changes": [
+    {
+     "at": 80,
+     "del": 0,
+     "text": "2"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.2,
+   "changes": [
+    {
+     "at": 81,
+     "del": 0,
+     "text": " "
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.15,
+   "changes": [
+    {
+     "at": 82,
+     "del": 0,
+     "text": "*"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.12,
+   "changes": [
+    {
+     "at": 83,
+     "del": 0,
+     "text": " "
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 1.6,
+   "changes": [
+    {
+     "at": 84,
+     "del": 0,
+     "text": "(width + height)  # périmètre d'un rectangle 📐"
+    }
+   ],
+   "pasted": true
+  },
+  {
+   "op": "flush",
+   "after": 2.0,
+   "reason": "idle"
+  },
+  {
+   "op": "move",
+   "after": 4.0,
+   "kind": "mouse",
+   "selected": false,
+   "offset": 4
+  },
+  {
+   "op": "change",
+   "after": 0.25,
+   "changes": [
+    {
+     "at": 4,
+     "del": 1,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.25,
+   "changes": [
+    {
+     "at": 4,
+     "del": 1,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.25,
+   "changes": [
+    {
+     "at": 4,
+     "del": 1,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.25,
+   "changes": [
+    {
+     "at": 4,
+     "del": 1,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.17,
+   "changes": [
+    {
+     "at": 4,
+     "del": 0,
+     "text": "s"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.12,
+   "changes": [
+    {
+     "at": 5,
+     "del": 0,
+     "text": "u"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.22,
+   "changes": [
+    {
+     "at": 6,
+     "del": 0,
+     "text": "r"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.17,
+   "changes": [
+    {
+     "at": 7,
+     "del": 0,
+     "text": "f"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.12,
+   "changes": [
+    {
+     "at": 8,
+     "del": 0,
+     "text": "a"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.22,
+   "changes": [
+    {
+     "at": 9,
+     "del": 0,
+     "text": "c"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.17,
+   "changes": [
+    {
+     "at": 10,
+     "del": 0,
+     "text": "e"
+    }
+   ]
+  },
+  {
+   "op": "move",
+   "after": 1.2,
+   "kind": "keyboard",
+   "selected": false,
+   "offset": 133,
+   "atEnd": true
+  },
+  {
+   "op": "change",
+   "after": 0.6,
+   "changes": [
+    {
+     "at": 133,
+     "del": 0,
+     "text": "\n"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.2,
+   "changes": [
+    {
+     "at": 134,
+     "del": 0,
+     "text": "p"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.14,
+   "changes": [
+    {
+     "at": 135,
+     "del": 0,
+     "text": "r"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.16,
+   "changes": [
+    {
+     "at": 136,
+     "del": 0,
+     "text": "i"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.8,
+   "changes": [
+    {
+     "at": 134,
+     "del": 3,
+     "text": "print(perimeter(3, 4))"
+    }
+   ],
+   "pasted": false
+  },
+  {
+   "op": "change",
+   "after": 1.1,
+   "changes": [
+    {
+     "at": 156,
+     "del": 0,
+     "text": "\n"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.9,
+   "changes": [
+    {
+     "at": 156,
+     "del": 1,
+     "text": ""
+    }
+   ],
+   "reason": "undo"
+  },
+  {
+   "op": "blur",
+   "after": 0.7
+  },
+  {
+   "op": "focus",
+   "after": 42.0
+  },
+  {
+   "op": "change",
+   "after": 1.5,
+   "changes": [
+    {
+     "at": 156,
+     "del": 0,
+     "text": "\n# vérifié avec l'énoncé du TP, question 3\n"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.9,
+   "changes": [
+    {
+     "at": 199,
+     "del": 0,
+     "text": "#"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.15,
+   "changes": [
+    {
+     "at": 200,
+     "del": 0,
+     "text": " "
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.2,
+   "changes": [
+    {
+     "at": 201,
+     "del": 0,
+     "text": "o"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 0.13,
+   "changes": [
+    {
+     "at": 202,
+     "del": 0,
+     "text": "k"
+    }
+   ]
+  },
+  {
+   "op": "change",
+   "after": 2.5,
+   "changes": [
+    {
+     "at": 203,
+     "del": 0,
+     "text": "def perimeter(width, height):"
+    }
+   ],
+   "pasted": true
+  },
+  {
+   "op": "flush",
+   "after": 0.4,
+   "reason": "close"
+  }
+ ]
+}

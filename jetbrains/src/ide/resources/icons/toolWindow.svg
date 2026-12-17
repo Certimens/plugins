@@ -1,0 +1,5 @@
+<!-- Tool window icon (13x13, as the platform asks): the brand's nib reduced to its silhouette,
+     in the neutral grey of the IDE's own tool window icons. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13">
+  <path transform="translate(12 12) scale(.105)" fill="#6E6E6E" fill-rule="evenodd" d="M-30-100H30V-82H-30Z M-34-70H34C38-38 56-20 62 4C44 34 18 62 0 104C-18 62-44 34-62 4C-56-20-38-38-34-70Z M-13 2a13 13 0 1 0 26 0a13 13 0 1 0-26 0Z M-4 14.7H4V92H-4Z"/>
+</svg>

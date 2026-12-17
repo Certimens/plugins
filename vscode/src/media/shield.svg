@@ -1,0 +1,7 @@
+<!-- Activity-bar icon: VS Code recolors it with the theme's foreground, so the brand's gold
+     cannot be used here — the mark is reduced to the nib's silhouette, in currentColor. The
+     colored mark (icons/icon128.png, generated from scripts/brand-mark.png) is what the
+     marketplace and the panel show. The file keeps its name: package.json points at it. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <path transform="translate(12 12) scale(.105)" fill="currentColor" fill-rule="evenodd" d="M-30-100H30V-82H-30Z M-34-70H34C38-38 56-20 62 4C44 34 18 62 0 104C-18 62-44 34-62 4C-56-20-38-38-34-70Z M-13 2a13 13 0 1 0 26 0a13 13 0 1 0-26 0Z M-4 14.7H4V92H-4Z"/>
+</svg>
