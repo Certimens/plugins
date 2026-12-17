@@ -1,0 +1,54 @@
+<!-- Certimens — JetBrains plugin descriptor. One plugin for every IDE of the platform: it
+     depends on the platform module alone, and on no language plugin.
+
+     The version and the since-build are written by the build (build.gradle.kts), the version
+     from the git tag `jetbrains-vX.Y.Z` — never by hand. -->
+<idea-plugin>
+  <id>fr.certimens.jetbrains</id>
+  <name>Certimens</name>
+  <vendor url="https://certimens.fr">Certimens</vendor>
+
+  <description><![CDATA[
+    <p>Certimens measures <b>how</b> a text or a program is written — rhythm, pauses, corrections,
+    pasted blocks — never <b>what</b> is written. This plugin is the measurement agent for
+    JetBrains IDEs: it counts, file by file, and sends counters to the Certimens engine your
+    institution uses.</p>
+    <p>No typed character, no key, no clipboard content and no file content ever leaves your
+    machine. You sign in from the Certimens tool window with a short code confirmed in your
+    Certimens space; no password is asked for in the IDE. Measuring can be suspended at any
+    time, and any file can be excluded.</p>
+    <p><i>Français.</i> Certimens mesure la <b>façon</b> dont un texte ou un programme est écrit,
+    jamais son contenu. Ce plugin est l'agent de mesure pour les IDE JetBrains.</p>
+  ]]></description>
+
+  <depends>com.intellij.modules.platform</depends>
+
+  <!-- French is the fallback bundle, English its `_en` variant (docs/langues.md). The IDE
+       reads the names of the actions from it. -->
+  <resource-bundle>messages.CertimensBundle</resource-bundle>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <postStartupActivity implementation="fr.certimens.jetbrains.ide.Startup"/>
+    <toolWindow id="Certimens" anchor="right" icon="/icons/toolWindow.svg"
+                factoryClass="fr.certimens.jetbrains.ide.CertimensToolWindowFactory"/>
+    <notificationGroup id="Certimens" displayType="BALLOON"/>
+    <!-- The editor's three paste handlers are wrapped, ahead of any other: the wrapper marks
+         the time a paste runs and changes nothing of what it does (Platform.kt). -->
+    <editorActionHandler action="EditorPaste" order="first"
+                         implementationClass="fr.certimens.jetbrains.ide.PasteHandler"/>
+    <editorActionHandler action="EditorPasteSimple" order="first"
+                         implementationClass="fr.certimens.jetbrains.ide.PasteHandler"/>
+    <editorActionHandler action="EditorPasteFromX11" order="first"
+                         implementationClass="fr.certimens.jetbrains.ide.PasteHandler"/>
+  </extensions>
+
+  <actions>
+    <group id="Certimens.Menu" popup="true" text="Certimens">
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+      <action id="Certimens.TogglePause" class="fr.certimens.jetbrains.ide.TogglePauseAction"/>
+      <action id="Certimens.SendNow" class="fr.certimens.jetbrains.ide.SendNowAction"/>
+      <action id="Certimens.ToggleExclude" class="fr.certimens.jetbrains.ide.ToggleExcludeAction"/>
+      <action id="Certimens.Report" class="fr.certimens.jetbrains.ide.ReportAction"/>
+    </group>
+  </actions>
+</idea-plugin>

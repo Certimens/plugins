@@ -1,0 +1,35 @@
+// Type checking for what the extension ships — `npm run lint:types`, no build step and no
+// transpilation: the file that is checked is the file that is published.
+//
+// Two configurations, because the extension has two global scopes and they are not the same
+// one. This is the pages' scope: the popup, the options page and the content script. They load
+// i18n.js and ui.js as classic scripts and share their declarations, exactly as the ESLint
+// configuration describes. The service worker is jsconfig.worker.json — it has no `document`,
+// and it declares names of its own that collide with the pages' when both are read as one.
+//
+// `strict` stays off, deliberately. Turning it all on means a JSDoc type on every parameter of
+// every function (`noImplicitAny`), for what that catches here: nothing the agents have ever got
+// wrong. What is caught without it is what we do get wrong — a property that does not exist on
+// a DOM node or on a `chrome.*` answer, a call with the wrong number of arguments, a value used
+// as a number that is not one — and, with `strictNullChecks` on, a value that may be null.
+{
+  "compilerOptions": {
+    "checkJs": true,
+    "noEmit": true,
+    "target": "es2022",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "strict": false,
+    // The part of `strict` that catches what the agents do get wrong — a value that may be null
+    // used as if it were not — at the price of a JSDoc type on a variable that starts as `null`.
+    "strictNullChecks": true,
+    // Free: nothing here breaks them today, and they keep it so.
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitThis": true,
+    "strictBindCallApply": true,
+    // @types/chrome only: nothing here runs on Node.
+    "types": ["chrome"]
+  },
+  "include": ["src/**/*.js", "types/*.d.ts"],
+  "exclude": ["src/background.js"]
+}

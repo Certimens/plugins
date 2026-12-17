@@ -1,0 +1,6 @@
+<!-- The plugin's icon in the IDE's plugin list and on the Marketplace (40x40). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="40" height="40" fill="none"
+     stroke="#B8892B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 2.5 4 5.8v6c0 4.6 3.2 8.2 8 9.7 4.8-1.5 8-5.1 8-9.7v-6z"/>
+  <path d="M9 12.2l2.2 2.2L15.4 10"/>
+</svg>
