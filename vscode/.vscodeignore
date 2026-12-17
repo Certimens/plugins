@@ -1,0 +1,17 @@
+# What the .vsix carries, as an allow list: everything is left out, then what ships is named. A tool
+# or a note dropped at the root of this agent therefore stays out of the package by itself —
+# this folder is packaged as it is, with no intermediate copy, so a list of what to leave out
+# would ship whatever nobody thought to add to it.
+#
+# `make test` compares what vsce would pack with the exact list (tests/package.test.mjs).
+**
+# The manifest, and the two files that translate it.
+!package.json
+!package.nls.json
+!package.nls.en.json
+# The Marketplace page.
+!README.md
+!LICENSE
+!NOTICE
+# The code and media/.
+!src/**
